@@ -1,0 +1,411 @@
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>移工水泥領料</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
+<style>
+/* Layout: one-column phone sheet; tab bar on top, big touch steppers, stat tables below */
+:root{
+  --bg:#eceae4; --panel:#ffffff; --ink:#1f2321; --muted:#6a6f6a; --line:#d5d2c8;
+  --accent:#f2b705; --accent-ink:#1f2321; --chip:#f6f4ee;
+  --ok:#1f7a4a; --warn:#b45309; --bad:#b42318;
+  --a1:#1d5fd1; --a2:#e0710f; --b1:#5d6560; --b2:#7a5a3a;
+  --sans:"Be Vietnam Pro","Noto Sans TC",system-ui,sans-serif;
+  --tc:"Noto Sans TC","Be Vietnam Pro",system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#181a19; --panel:#232624; --ink:#ecebe6; --muted:#9da29c; --line:#383c39;
+  --accent:#f2b705; --accent-ink:#1a1a17; --chip:#2b2f2c; --ok:#4cc38a; --warn:#f0a35a; --bad:#f2786d; --a1:#6aa2ff; --a2:#ff9d45; --b1:#aab2ac; --b2:#c9a27c; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#181a19; --panel:#232624; --ink:#ecebe6; --muted:#9da29c; --line:#383c39;
+  --accent:#f2b705; --accent-ink:#1a1a17; --chip:#2b2f2c; --ok:#4cc38a; --warn:#f0a35a; --bad:#f2786d; --a1:#6aa2ff; --a2:#ff9d45; --b1:#aab2ac; --b2:#c9a27c; color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{background:var(--bg);color:var(--ink)}
+body{font-family:var(--tc);font-size:15px;margin:0;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 40px}
+.wrap{max-width:560px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+header{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;padding-top:18px}
+h1{font-size:22px;font-weight:900;margin:0;letter-spacing:.02em}
+h1 small{display:block;font-family:var(--sans);font-size:15px;font-weight:500;color:var(--muted);letter-spacing:.04em}
+.demo{font-size:12px;background:var(--chip);border:1px dashed var(--line);border-radius:8px;padding:6px 10px;color:var(--muted)}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding-block:8px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+nav button{font:inherit;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:10px;padding:8px 4px;font-weight:700;font-size:14px;line-height:1.15;cursor:pointer}
+nav button small{display:block;font-family:var(--sans);font-weight:600;font-size:13.5px;margin-top:2px;color:var(--muted)}
+nav button[aria-selected="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+nav button[aria-selected="true"] small{color:var(--bg);opacity:.75}
+section{display:flex;flex-direction:column;gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.lbl{font-weight:700;font-size:15px;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.lbl small{font-family:var(--sans);font-weight:600;color:var(--muted);font-size:15px}
+.grid{display:grid;gap:8px}
+.g2{grid-template-columns:repeat(2,1fr)} .g3{grid-template-columns:repeat(3,1fr)}
+.pick{font:inherit;border:2px solid var(--line);background:var(--chip);color:var(--ink);border-radius:10px;padding:10px 8px;text-align:left;cursor:pointer;min-height:54px}
+.pick b{display:block;font-family:var(--sans);font-size:17px;font-variant-numeric:tabular-nums}
+.pick span{font-size:14px;color:var(--muted)}
+.pick.lend{border-style:dashed;grid-column:1/-1;text-align:center}
+.pick.grp{text-align:center;font-size:18px;font-weight:900}
+.pick[aria-pressed="true"]{border-color:var(--ink);background:var(--accent);color:var(--accent-ink)}
+.pick[aria-pressed="true"] span{color:var(--accent-ink)}
+.step{display:grid;grid-template-columns:56px 1fr 52px 52px;align-items:center;gap:8px}
+.step .t{font-family:var(--sans);font-weight:800;font-size:22px}
+.step .t small{display:block;font-size:11px;font-weight:500;color:var(--muted);font-family:var(--tc)}
+.step input{font:inherit;font-family:var(--sans);font-size:26px;font-weight:800;text-align:center;width:100%;min-width:0;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);padding:6px;font-variant-numeric:tabular-nums}
+.step button{font:inherit;font-size:28px;font-weight:700;height:52px;border-radius:10px;border:1px solid var(--line);background:var(--chip);color:var(--ink);cursor:pointer}
+.kind{display:flex;align-items:baseline;gap:8px;font-weight:900;font-size:16px;padding-top:4px}
+.kind small{font-family:var(--sans);font-weight:600;font-size:15px;color:var(--muted)}
+.kind+.step{margin-top:-2px}
+.step[data-k] .t{color:var(--kc)} .step[data-k] input{border-color:var(--kc)}
+[data-k="A1"]{--kc:var(--a1)} [data-k="A2"]{--kc:var(--a2)} [data-k="B1"]{--kc:var(--b1)} [data-k="B2"]{--kc:var(--b2)}
+.tag[data-k]{color:var(--kc);border-color:var(--kc)}
+.sum div[data-k] b{color:var(--kc)}
+.sw{display:inline-block;width:.7em;height:.7em;border-radius:3px;background:var(--kc);margin-right:3px;vertical-align:baseline}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+input[type=date],input[type=text]{font:inherit;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);padding:9px 10px;min-width:0}
+.big{font:inherit;font-size:19px;font-weight:900;background:var(--accent);color:var(--accent-ink);border:0;border-radius:12px;padding:16px;cursor:pointer;width:100%}
+.big small{display:block;font-family:var(--sans);font-size:16px;font-weight:600;margin-top:2px}
+.big:disabled{opacity:.45;cursor:not-allowed}
+.ghost{font:inherit;background:none;border:1px solid var(--line);color:var(--ink);border-radius:8px;padding:6px 10px;cursor:pointer}
+.ghost.del{color:var(--bad);border-color:color-mix(in srgb,var(--bad) 40%,var(--line))}
+button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.rec{display:grid;grid-template-columns:1fr auto;gap:4px 10px;padding:10px 0;border-top:1px solid var(--line)}
+.rec:first-child{border-top:0}
+.rec .who{font-weight:700}
+.rec .meta{font-size:13px;color:var(--muted);font-family:var(--sans)}
+.rec .bags{grid-column:1/-1;display:flex;gap:6px;flex-wrap:wrap}
+.tag{font-family:var(--sans);font-size:13px;font-weight:700;background:var(--chip);border:1px solid var(--line);border-radius:999px;padding:2px 9px;font-variant-numeric:tabular-nums}
+.empty{color:var(--muted);text-align:center;padding:18px 0}
+.sum{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;text-align:center}
+.sum div{background:var(--chip);border-radius:10px;padding:8px 4px}
+.sum b{display:block;font-family:var(--sans);font-size:22px;font-variant-numeric:tabular-nums}
+.sum span{font-family:var(--sans);font-size:12px;color:var(--muted)}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:14px}
+th,td{padding:7px 6px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+thead th{font-size:12px;color:var(--muted);font-weight:700}
+tfoot td{font-weight:800}
+.d-ok{color:var(--ok);font-weight:700}.d-bad{color:var(--bad);font-weight:800}
+.note{font-size:12.5px;color:var(--muted);line-height:1.6}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-weight:700;z-index:20;max-width:90vw;text-align:center}
+.confirm{display:flex;gap:6px;align-items:center;font-size:13px}
+td.act{text-align:right}td.act .ghost{padding:4px 8px;font-size:13px}
+@media (prefers-reduced-motion:no-preference){.pick,.big,nav button{transition:background .15s,border-color .15s}}
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>移工水泥領料<small>Ghi nhận lấy xi măng</small></h1>
+    <div id="demoTag" class="demo" hidden>示範資料（尚未接上雲端）</div>
+    <a href="#" onclick="resetKey();return false" style="font-size:12px;color:var(--muted)">重設通行碼 / Đổi mật mã</a>
+  </header>
+
+  <nav role="tablist">
+    <button role="tab" data-tab="take" aria-selected="true">領料<small>Lấy</small></button>
+    <button role="tab" data-tab="today" aria-selected="false">今日紀錄<small>Hôm nay</small></button>
+    <button role="tab" data-tab="count" aria-selected="false">收工點數<small>Kiểm kho</small></button>
+    <button role="tab" data-tab="stats" aria-selected="false">統計<small>Tổng hợp</small></button>
+  </nav>
+
+  <!-- 領料 -->
+  <section id="tab-take">
+    <div class="card">
+      <div class="lbl">日期 <small>Ngày</small></div>
+      <input type="date" id="takeDate">
+    </div>
+    <div class="card">
+      <div class="lbl">誰拿？ <small>Ai lấy?</small></div>
+      <div class="grid g2" id="workerGrid"></div>
+      <button type="button" class="pick lend" id="lendBtn" aria-pressed="false"><b>外借</b><span>借給別人 · Mượn / Trả</span></button>
+      <div class="grid g2" id="lendMode" hidden>
+        <button type="button" class="pick grp" data-m="out" aria-pressed="true">借出<span style="display:block;font-size:13px;font-weight:500">水泥拿出去</span><span style="display:block;font-family:var(--sans);font-size:15px;font-weight:600">Cho mượn</span></button>
+        <button type="button" class="pick grp" data-m="back" aria-pressed="false">歸還<span style="display:block;font-size:13px;font-weight:500">別人還回來</span><span style="display:block;font-family:var(--sans);font-size:15px;font-weight:600">Nhận trả lại</span></button>
+      </div>
+    </div>
+    <div class="card">
+      <div class="lbl">拿幾包？ <small>Mấy bao?</small></div>
+      <div class="grid" id="bagSteps"></div>
+      <input type="text" id="takeNote" placeholder="備註 Ghi chú（可不填）">
+    </div>
+    <button class="big" id="saveTake" disabled>送出 <small id="takeHint">先選誰拿 · Chọn người lấy</small></button>
+  </section>
+
+  <!-- 今日紀錄 -->
+  <section id="tab-today" hidden>
+    <div class="card">
+      <div class="row"><input type="date" id="dayDate"><span class="note" id="dayInfo"></span></div>
+      <div class="sum" id="daySum"></div>
+    </div>
+    <div class="card"><div id="dayList"></div></div>
+  </section>
+
+  <!-- 收工點數 -->
+  <section id="tab-count" hidden>
+    <div class="card">
+      <div class="lbl">日期 <small>Ngày</small></div>
+      <input type="date" id="cntDate">
+      <p class="note" id="cntHint"></p>
+    </div>
+    <div class="card">
+      <div class="lbl">今天進貨 <small>Hàng mới về hôm nay（沒有填 0）</small></div>
+      <div class="grid" id="inSteps"></div>
+    </div>
+    <div class="card">
+      <div class="lbl">收工時實際剩下 <small>Còn lại thực tế</small></div>
+      <div class="grid" id="leftSteps"></div>
+    </div>
+    <button class="big" id="saveCount">儲存點數 <small>Lưu</small></button>
+    <div class="row" id="cntDelRow" hidden><button class="ghost del" id="delCount">刪除這天的點數</button></div>
+  </section>
+
+  <!-- 統計 -->
+  <section id="tab-stats" hidden>
+    <div class="card">
+      <div class="row"><input type="date" id="stFrom"><span>至</span><input type="date" id="stTo"></div>
+      <div class="sum" id="stSum"></div>
+    </div>
+    <div class="card"><div class="lbl">每人領料</div><div class="tbl" id="stPerson"></div><p class="note">「外借」那一列是借出減掉歸還的淨數：正數＝還有包數沒還，負數＝對方多還。種類可以不同，看「合計」是否為 0 就知道總包數有沒有還清。</p></div>
+    <div class="card">
+      <div class="lbl">庫存對帳 <small>前日剩 + 進貨 − 領料 = 應剩</small></div>
+      <div class="tbl" id="stRecon"></div>
+      <p class="note">差異為負數 = 實際比應剩少，代表有水泥沒登記就被拿走。只有填了收工點數的日子才會算，前一次點數當作起點。</p>
+    </div>
+  </section>
+</div>
+<div class="toast" id="toast" hidden></div>
+
+<script>
+const WORKERS=[["15020","黎文海"],["15028","李文薬"],["15030","阮進康"],["15033","阮江南"],["15034","阮英俊"],["15038","高德"],["15048","阮文財"],["15049","馮孫昭"],["9015","楊文豐"],["FY-19","阮文情"]];
+const TYPES=["A1","A2","B1","B2"];
+const TYPE_NOTE={A1:"藍色",A2:"橘色",B1:"",B2:""};
+const KINDS={A1:["流動","Chảy · A1 藍 + A2 橘"],B1:["不流動","Không chảy · B1 + B2"]};
+const $=id=>document.getElementById(id);
+const pad=n=>String(n).padStart(2,"0");
+const ymd=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
+const today=()=>ymd(new Date());
+const addDays=(s,n)=>{const d=new Date(s+"T00:00:00");d.setDate(d.getDate()+n);return ymd(d)};
+const num=v=>Number(v)||0;
+
+/* ---------- data layer: Apps Script when deployed, demo store otherwise ---------- */
+/* Apps Script 部署網址（/exec） */
+const API_URL="https://script.google.com/macros/s/AKfycbyniCcPWUjU6GJQyooSroXAkY_80QC2f5vCQ9KeBxvzBmphRd07aFYY1vNte4GjwPrOiA/exec";
+const IS_GAS=true;
+const KEY_LS="cement-take-key";
+function getKey(){
+  let k="";try{k=localStorage.getItem(KEY_LS)||""}catch(e){}
+  if(k)return k;
+  k=(prompt("請輸入通行碼 / Nhập mật mã")||"").trim();
+  if(k){try{localStorage.setItem(KEY_LS,k)}catch(e){}}
+  return k;
+}
+function resetKey(){try{localStorage.removeItem(KEY_LS)}catch(e){}location.reload()}
+async function gas(fn,...args){
+  const key=getKey();
+  if(!key)throw new Error("未輸入通行碼 / Chưa nhập mật mã");
+  let r;
+  try{r=await fetch(API_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({fn,args,key})})}
+  catch(e){throw new Error("無法連到雲端，請檢查網路 / Không kết nối được, kiểm tra mạng")}
+  let j;try{j=await r.json()}catch(e){throw new Error("雲端回應錯誤")}
+  if(!j.ok){if(/通行碼/.test(j.error||"")){try{localStorage.removeItem(KEY_LS)}catch(e){}}throw new Error(j.error||"未知錯誤")}
+  return j.data;
+}
+const Demo=(()=>{
+  let st;
+  try{st=JSON.parse(localStorage.getItem("cementTakeDemo3")||"null")}catch(e){}
+  if(!st){
+    const t=today(),y=addDays(t,-1),y2=addDays(t,-2);
+    st={takes:[
+      {id:"d1",date:y,time:"07:40",wid:"15030",name:"阮進康",A1:4,A2:2,B1:0,note:""},
+      {id:"d2",date:y,time:"13:10",wid:"15048",name:"阮文財",A1:0,A2:0,B1:3,B2:2,note:""},
+      {id:"d3",date:t,time:"07:35",wid:"15033",name:"阮江南",A1:2,A2:1,B1:2,note:""},
+      {id:"d4",date:t,time:"08:20",wid:"15020",name:"黎文海",A1:0,A2:0,B1:4,B2:1,note:"組模2"}],
+     counts:[
+      {date:y2,inA1:0,inA2:0,inB1:0,A1:30,A2:20,B1:288,inB2:0,B2:40,time:"17:05"},
+      {date:y,inA1:10,inA2:0,inB1:0,A1:34,A2:18,B1:237,inB2:0,B2:38,time:"17:10"}]};
+  }
+  const save=()=>{try{localStorage.setItem("cementTakeDemo3",JSON.stringify(st))}catch(e){}};
+  return{
+    listTakes:(f,t)=>Promise.resolve(st.takes.filter(r=>r.date>=f&&r.date<=t)),
+    addTake:o=>{const r={...o,id:"d"+Date.now()};st.takes.push(r);save();return Promise.resolve(r)},
+    deleteTake:id=>{st.takes=st.takes.filter(r=>r.id!==id);save();return Promise.resolve(true)},
+    listCounts:()=>Promise.resolve(st.counts.slice()),
+    saveCount:o=>{st.counts=st.counts.filter(c=>c.date!==o.date);st.counts.push(o);save();return Promise.resolve(o)},
+    deleteCount:d=>{st.counts=st.counts.filter(c=>c.date!==d);save();return Promise.resolve(true)},
+  };
+})();
+const api=new Proxy({},{get:(_,fn)=>(...a)=>IS_GAS?gas(fn,...a):Demo[fn](...a)});
+if(!IS_GAS)$("demoTag").hidden=false;
+
+/* ---------- helpers ---------- */
+let toastT;
+function toast(m){const t=$("toast");t.textContent=m;t.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>t.hidden=true,2200)}
+function stepper(host,prefix,label){
+  host.innerHTML="";
+  TYPES.forEach(k=>{
+    if(KINDS[k]){const h=document.createElement("div");h.className="kind";h.innerHTML=`${KINDS[k][0]}<small>${KINDS[k][1]}</small>`;host.appendChild(h)}
+    const d=document.createElement("div");d.className="step";d.dataset.k=k;
+    d.innerHTML=`<div class="t">${k}<small>${TYPE_NOTE[k]}</small></div>
+      <input id="${prefix}${k}" type="number" inputmode="numeric" min="0" value="0" aria-label="${k} 包數">
+      <button type="button" aria-label="${k} 減一">−</button><button type="button" aria-label="${k} 加一">＋</button>`;
+    const inp=d.querySelector("input"),[mi,pl]=d.querySelectorAll("button");
+    mi.onclick=()=>{inp.value=Math.max(0,num(inp.value)-1);inp.dispatchEvent(new Event("input",{bubbles:true}))};
+    pl.onclick=()=>{inp.value=num(inp.value)+1;inp.dispatchEvent(new Event("input",{bubbles:true}))};
+    inp.onfocus=()=>inp.select();
+    host.appendChild(d);
+  });
+}
+const readSteps=p=>Object.fromEntries(TYPES.map(k=>[k,Math.max(0,num($(p+k).value))]));
+const setSteps=(p,o)=>TYPES.forEach(k=>$(p+k).value=num(o?.[k]));
+const bagTags=r=>TYPES.filter(k=>num(r[k])).map(k=>`<span class="tag" data-k="${k}">${num(r[k])<0?"還 ":""}${k} × ${Math.abs(num(r[k]))}</span>`).join("");
+const sumBy=rows=>Object.fromEntries(TYPES.map(k=>[k,rows.reduce((s,r)=>s+num(r[k]),0)]));
+const sumHTML=s=>TYPES.map(k=>`<div data-k="${k}"><b>${s[k]}</b><span>${k}</span></div>`).join("");
+
+/* ---------- tabs ---------- */
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{
+  document.querySelectorAll("nav button").forEach(x=>x.setAttribute("aria-selected",x===b));
+  ["take","today","count","stats"].forEach(t=>$("tab-"+t).hidden=t!==b.dataset.tab);
+  ({today:loadDay,count:loadCount,stats:loadStats})[b.dataset.tab]?.();
+});
+
+/* ---------- 領料 ---------- */
+let sel={w:null,lend:false,m:"out"};
+function buildTake(){
+  $("takeDate").value=today();
+  $("workerGrid").innerHTML=WORKERS.map(([id,n])=>`<button type="button" class="pick" data-w="${id}" aria-pressed="false"><b>${id}</b><span>${n}</span></button>`).join("");
+  $("workerGrid").onclick=e=>{const b=e.target.closest("[data-w]");if(!b)return;
+    sel.w=(sel.lend&&sel.w===b.dataset.w)?null:b.dataset.w; // 外借時再點一次可取消選人
+    paintTake();check()};
+  $("lendBtn").onclick=()=>{sel.lend=!sel.lend;sel.m="out";paintTake();check()};
+  $("lendMode").onclick=e=>{const b=e.target.closest("[data-m]");if(b){sel.m=b.dataset.m;paintTake();check()}};
+  stepper($("bagSteps"),"tk",true);
+  $("bagSteps").addEventListener("input",check);
+  $("takeNote").addEventListener("input",check);
+}
+function paintTake(){
+  document.querySelectorAll("[data-w]").forEach(x=>x.setAttribute("aria-pressed",x.dataset.w===sel.w));
+  $("lendBtn").setAttribute("aria-pressed",sel.lend);
+  $("lendMode").hidden=!sel.lend;
+  document.querySelectorAll("[data-m]").forEach(x=>x.setAttribute("aria-pressed",x.dataset.m===sel.m));
+  $("takeNote").placeholder=!sel.lend?"備註 Ghi chú（可不填）":sel.m==="out"?"借給誰？（必填）Cho ai mượn?":"誰還的？（必填）Ai trả?";
+}
+function check(){
+  const b=readSteps("tk"),hasBag=TYPES.some(k=>b[k]>0);
+  const needNote=sel.lend&&!$("takeNote").value.trim();
+  const ok=(sel.w||sel.lend)&&hasBag&&!needNote;
+  $("saveTake").disabled=!ok;
+  $("takeHint").textContent=!(sel.w||sel.lend)?"先選誰拿 · Chọn người lấy":!hasBag?"再填包數 · Nhập số bao":needNote?(sel.m==="out"?"填寫借給誰 · Cho ai mượn?":"填寫誰還的 · Ai trả?"):"Gửi";
+}
+$("saveTake").onclick=async()=>{
+  const btn=$("saveTake");btn.disabled=true;
+  const w=sel.w?WORKERS.find(x=>x[0]===sel.w):null,now=new Date();
+  const bags=readSteps("tk"),back=sel.lend&&sel.m==="back";
+  if(back)TYPES.forEach(k=>bags[k]=-bags[k]);
+  const note=$("takeNote").value.trim();
+  const rec=sel.lend
+    ?{wid:"外借",name:w?`外借（${w[1]}）`:"外借",note:(back?"歸還：":"借出：")+note+(w?`（經手 ${w[1]} ${w[0]}）`:"")}
+    :{wid:w[0],name:w[1],note};
+  Object.assign(rec,{date:$("takeDate").value||today(),time:pad(now.getHours())+":"+pad(now.getMinutes()),...bags});
+  try{
+    await api.addTake(rec);
+    toast(`已送出 Đã gửi：${rec.name}`);
+    sel={w:null,lend:false,m:"out"};paintTake();
+    setSteps("tk",{});$("takeNote").value="";
+  }catch(e){toast("送出失敗："+(e.message||e));btn.disabled=false;return}
+  check();
+};
+
+/* ---------- 今日紀錄 ---------- */
+$("dayDate").onchange=loadDay;
+async function loadDay(){
+  const d=$("dayDate").value||today();
+  $("dayList").innerHTML='<div class="empty">讀取中…</div>';
+  let rows=[];try{rows=await api.listTakes(d,d)}catch(e){$("dayList").innerHTML='<div class="empty">讀取失敗：'+(e.message||e)+'</div>';return}
+  rows.sort((a,b)=>String(b.time).localeCompare(String(a.time)));
+  $("daySum").innerHTML=sumHTML(sumBy(rows));
+  $("dayInfo").textContent=`共 ${rows.length} 筆`;
+  $("dayList").innerHTML=rows.length?rows.map(r=>`
+    <div class="rec" data-id="${r.id}">
+      <div><span class="who">${r.name}</span> <span class="meta">${r.wid} · ${r.time}</span></div>
+      <div class="act"><button class="ghost del" data-del="${r.id}">刪除</button></div>
+      <div class="bags">${bagTags(r)}${r.note?`<span class="meta">${r.note}</span>`:""}</div>
+    </div>`).join(""):'<div class="empty">這天還沒有領料紀錄<br>Chưa có ghi nhận</div>';
+}
+$("dayList").onclick=async e=>{
+  const del=e.target.closest("[data-del]"),yes=e.target.closest("[data-yes]"),no=e.target.closest("[data-no]");
+  if(del){del.parentElement.innerHTML=`<span class="confirm">確定刪除？<button class="ghost del" data-yes="${del.dataset.del}">刪除</button><button class="ghost" data-no>取消</button></span>`;return}
+  if(no){loadDay();return}
+  if(yes){try{await api.deleteTake(yes.dataset.yes);toast("已刪除")}catch(err){toast("刪除失敗")}loadDay()}
+};
+
+/* ---------- 收工點數 ---------- */
+let counts=[];
+$("cntDate").onchange=loadCount;
+async function loadCount(){
+  const d=$("cntDate").value||today();
+  try{counts=await api.listCounts()}catch(e){counts=[]}
+  const ex=counts.find(c=>c.date===d);
+  setSteps("in",{A1:ex?.inA1,A2:ex?.inA2,B1:ex?.inB1,B2:ex?.inB2});
+  setSteps("lf",ex);
+  const prev=counts.filter(c=>c.date<d).sort((a,b)=>a.date<b.date?1:-1)[0];
+  $("cntDelRow").hidden=!ex;
+  $("cntHint").textContent=(ex?`這天已點過（${ex.time}），重新儲存會覆蓋。`:"每天收工前點一次剩下的包數。")+(prev?` 上次點數：${prev.date}`:"");
+}
+$("saveCount").onclick=async()=>{
+  const d=$("cntDate").value||today(),i=readSteps("in"),l=readSteps("lf"),now=new Date();
+  const o={date:d,inA1:i.A1,inA2:i.A2,inB1:i.B1,inB2:i.B2,...l,time:pad(now.getHours())+":"+pad(now.getMinutes())};
+  try{await api.saveCount(o);toast("點數已儲存 Đã lưu");loadCount()}catch(e){toast("儲存失敗，請再按一次")}
+};
+
+$("cntDelRow").onclick=async e=>{
+  const d=$("cntDate").value||today();
+  if(e.target.id==="delCount"){$("cntDelRow").innerHTML=`<span class="confirm">確定刪除 ${d} 的點數？<button class="ghost del" id="cntYes">刪除</button><button class="ghost" id="cntNo">取消</button></span>`;return}
+  if(e.target.id==="cntYes"){try{await api.deleteCount(d);toast("已刪除")}catch(err){toast("刪除失敗")}}
+  if(e.target.id==="cntYes"||e.target.id==="cntNo"){$("cntDelRow").innerHTML='<button class="ghost del" id="delCount">刪除這天的點數</button>';loadCount()}
+};
+
+/* ---------- 統計 ---------- */
+["stFrom","stTo"].forEach(id=>$(id).onchange=loadStats);
+async function loadStats(){
+  const f=$("stFrom").value,t=$("stTo").value;
+  let rows=[],cs=[];
+  try{[rows,cs]=await Promise.all([api.listTakes(f,t),api.listCounts()])}catch(e){toast("讀取失敗");return}
+  $("stSum").innerHTML=sumHTML(sumBy(rows));
+  const head=`<thead><tr><th></th>${TYPES.map(k=>`<th data-k="${k}"><span class="sw"></span>${k}</th>`).join("")}<th>合計</th></tr></thead>`;
+  const line=(name,rs)=>{const s=sumBy(rs);return`<tr><td>${name}</td>${TYPES.map(k=>`<td>${s[k]}</td>`).join("")}<td><b>${TYPES.reduce((a,k)=>a+s[k],0)}</b></td></tr>`};
+  const tot=sumBy(rows),foot=`<tfoot><tr><td>總計</td>${TYPES.map(k=>`<td>${tot[k]}</td>`).join("")}<td>${TYPES.reduce((a,k)=>a+tot[k],0)}</td></tr></tfoot>`;
+  const people=[...WORKERS,["外借","外借"]].filter(([id])=>rows.some(r=>r.wid===id));
+  $("stPerson").innerHTML=people.length?`<table>${head}<tbody>${people.map(([id,n])=>line(id===n?n:`${n} <span class="meta">${id}</span>`,rows.filter(r=>r.wid===id))).join("")}</tbody>${foot}</table>`:'<div class="empty">此區間沒有領料</div>';
+  // reconciliation
+  cs.sort((a,b)=>a.date<b.date?-1:1);
+  const inRange=cs.filter(c=>c.date>=f&&c.date<=t);
+  if(!inRange.length){$("stRecon").innerHTML='<div class="empty">此區間沒有收工點數</div>';return}
+  const minD=cs.filter(c=>c.date<inRange[0].date).pop()?.date||inRange[0].date;
+  let all=[];try{all=await api.listTakes(addDays(minD,1),t)}catch(e){}
+  const out=[];
+  inRange.forEach(c=>{
+    const prev=cs.filter(x=>x.date<c.date).pop();
+    const act=`<td class="act"><button class="ghost" data-edit="${c.date}">修改</button> <button class="ghost del" data-cdel="${c.date}">刪除</button></td>`;
+    if(!prev){out.push(`<tr><td>${c.date} <span class="note">起點</span></td>${TYPES.map(k=>`<td>${num(c[k])} <span class="note">—</span></td>`).join("")}${act}</tr>`);return}
+    const span=all.filter(r=>r.date>prev.date&&r.date<=c.date),tk=sumBy(span);
+    const ins=TYPES.map(k=>cs.filter(x=>x.date>prev.date&&x.date<=c.date).reduce((s,x)=>s+num(x["in"+k]),0));
+    out.push(`<tr><td>${c.date}</td>${TYPES.map((k,i)=>{const exp=num(prev[k])+ins[i]-tk[k],d=num(c[k])-exp;
+      return`<td title="應剩 ${exp}，實際 ${num(c[k])}">${num(c[k])}/${exp} <span class="${d<0?"d-bad":"d-ok"}">${d>0?"+":""}${d}</span></td>`}).join("")}${act}</tr>`);
+  });
+  $("stRecon").innerHTML=`<table><thead><tr><th>日期</th>${TYPES.map(k=>`<th>${k} 實/應 差</th>`).join("")}<th></th></tr></thead><tbody>${out.join("")}</tbody></table>`;
+}
+
+$("stRecon").onclick=async e=>{
+  const ed=e.target.closest("[data-edit]"),del=e.target.closest("[data-cdel]"),yes=e.target.closest("[data-cyes]"),no=e.target.closest("[data-cno]");
+  if(ed){$("cntDate").value=ed.dataset.edit;document.querySelector('nav [data-tab="count"]').click();return}
+  if(del){del.parentElement.innerHTML=`<span class="confirm">刪除？<button class="ghost del" data-cyes="${del.dataset.cdel}">刪除</button><button class="ghost" data-cno>取消</button></span>`;return}
+  if(no){loadStats();return}
+  if(yes){try{await api.deleteCount(yes.dataset.cyes);toast("已刪除 "+yes.dataset.cyes)}catch(err){toast("刪除失敗")}loadStats()}
+};
+
+/* ---------- init ---------- */
+buildTake();
+stepper($("inSteps"),"in",false);
+stepper($("leftSteps"),"lf",false);
+$("dayDate").value=today();$("cntDate").value=today();
+$("stTo").value=today();$("stFrom").value=today().slice(0,8)+"01";
+</script>
